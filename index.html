@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>户外逍遥客 · Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .phone-frame {
+      width: 390px;
+      height: 844px;
+      background: #0f172a;
+      border-radius: 32px;
+      padding: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      color: #e5e7eb;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .phone-inner {
+      flex: 1;
+      background: #020617;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .status-bar {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: #9ca3af;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(30, 64, 175, 0.4);
+    }
+
+    .status-bar-left {
+      font-weight: 500;
+    }
+
+    .status-bar-right span {
+      margin-left: 6px;
+    }
+
+    .app-header {
+      padding: 10px 16px 8px;
+      border-bottom: 1px solid rgba(30, 64, 175, 0.6);
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 60%, #020617 100%);
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f9fafb;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .app-title span.sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: #cbd5f5;
+    }
+
+    .app-subtitle {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #cbd5f5;
+    }
+
+    .chip-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(191, 219, 254, 0.6);
+      color: #e5e7eb;
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.6), transparent);
+      backdrop-filter: blur(6px);
+      cursor: default;
+    }
+
+    .chip.primary {
+      border-color: #60a5fa;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #f9fafb;
+      font-weight: 500;
+    }
+
+    .app-main {
+      flex: 1;
+      padding: 10px 12px 6px;
+      overflow-y: auto;
+      background: radial-gradient(circle at top, #1d4ed8 0, #020617 55%);
+    }
+
+    .tab-page {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .tab-page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0);  }
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #9ca3af;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      margin-bottom: 8px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      margin-right: 6px;
+      background: #22c55e;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.35), transparent 60%),
+                  rgba(15, 23, 42, 0.96);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: 0 12px 22px rgba(15, 23, 42, 0.7);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      border: 1px solid rgba(129, 140, 248, 0.8);
+    }
+
+    .card-meta-row {
+      margin-top: 4px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .card-meta-pill {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.7);
+      color: #e5e7eb;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .score {
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .cta-btn {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.9);
+      color: #e5e7eb;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      cursor: pointer;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .hint strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .input-group {
+      margin-bottom: 8px;
+    }
+
+    .input-label {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 3px;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 12px;
+    }
+
+    .input-control::placeholder {
+      color: #6b7280;
+    }
+
+    .textarea-control {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      color: #e5e7eb;
+    }
+
+    .small-list {
+      list-style: none;
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .small-list li {
+      margin-bottom: 2px;
+    }
+
+    .bottom-nav {
+      height: 54px;
+      display: flex;
+      background: rgba(15, 23, 42, 0.96);
+      border-top: 1px solid rgba(51, 65, 85, 0.9);
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #6b7280;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .nav-item span.icon {
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .nav-item.active {
+      color: #f9fafb;
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.5), transparent 55%);
+    }
+
+    .nav-item.active span.icon {
+      transform: translateY(-1px);
+    }
+
+    .nav-item:active {
+      opacity: 0.85;
+    }
+
+    .fake-map {
+      width: 100%;
+      height: 160px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.6), transparent 60%),
+                  linear-gradient(135deg, #0f172a, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fake-map-label {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 11px;
+      color: #cbd5f5;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(129, 140, 248, 0.9);
+    }
+
+    .fake-pin {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #f97316;
+      box-shadow: 0 0 10px rgba(248, 250, 252, 0.9);
+    }
+
+    .fake-pin:nth-child(2) { top: 50%; left: 45%; }
+    .fake-pin:nth-child(3) { top: 35%; left: 60%; }
+    .fake-pin:nth-child(4) { top: 65%; left: 30%; }
+
+  </style>
+</head>
+<body>
+<div class="phone-frame">
+  <div class="phone-inner">
+    <!-- 顶部状态栏 -->
+    <div class="status-bar">
+      <div class="status-bar-left">南京户外 · Demo</div>
+      <div class="status-bar-right">
+        <span>4G</span>
+        <span>🔋87%</span>
+      </div>
+    </div>
+
+    <!-- 头部 -->
+    <header class="app-header">
+      <div class="app-title">
+        <span>户外逍遥客</span>
+        <span class="sub">南京本地化 · 样例版</span>
+      </div>
+      <div class="app-subtitle">
+        一站式 · 场景推荐 · 行程规划 · 安全预警 · 社区互动
+      </div>
+      <div class="chip-row">
+        <div class="chip primary">周末去哪玩？ · 智能推荐</div>
+        <div class="chip">地铁可达</div>
+        <div class="chip">亲子 / 徒步</div>
+      </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="app-main">
+      <!-- 首页 -->
+      <section class="tab-page active" id="tab-home">
+        <div class="section-title">推荐路线</div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          为你智能生成 3 条南京周末轻徒步路线
+        </div>
+
+        <div class="fake-map">
+          <div class="fake-map-label">南京 · 样例地图（可替换为真实 Mapbox）</div>
+          <div class="fake-pin"></div>
+          <div class="fake-pin"></div>
+          <div class="fake-pin"></div>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-title">玄武门 → 玄武湖环湖野餐</div>
+            <div class="card-tag">亲子 · 地铁直达</div>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta-pill">时长 ≈ 3 小时</span>
+            <span class="card-meta-pill">步行 ≈ 5 km</span>
+            <span class="card-meta-pill">适合：春 / 秋</span>
+          </div>
+          <div class="card-footer">
+            <span>综合评分：<span class="score">4.8</span> / 5</span>
+            <button class="cta-btn" onclick="alert('这里可以跳到行程规划页并带入路线参数。')">
+              一键规划
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-title">苜蓿园 → 紫金山轻徒步</div>
+            <div class="card-tag">徒步 · 森林 · 红叶</div>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta-pill">时长 ≈ 4 小时</span>
+            <span class="card-meta-pill">步行 ≈ 8 km</span>
+            <span class="card-meta-pill">适合：秋季红叶</span>
+          </div>
+          <div class="card-footer">
+            <span>综合评分：<span class="score">4.7</span> / 5</span>
+            <button class="cta-btn" onclick="alert('这里未来可以接后端推荐接口。')">
+              查看详情
+            </button>
+          </div>
+        </article>
+
+        <p class="hint">
+          提示：后续你可以将这里的卡片数据，替换为数据库（PostGIS）+ 推荐算法计算出的真实结果。
+        </p>
+      </section>
+
+      <!-- 行程规划 -->
+      <section class="tab-page" id="tab-route">
+        <div class="section-title">行程规划</div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          支持地铁 + 步行 / 骑行组合规划（当前为静态示例）
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">出发地</div>
+          <input class="input-control" placeholder="例如：新街口 / 玄武门站" />
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">目的地</div>
+          <input class="input-control" placeholder="例如：紫金山登山口 / 玄武湖音乐台" />
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">偏好</div>
+          <div class="tag-row">
+            <span class="tag">地铁优先</span>
+            <span class="tag">少爬坡</span>
+            <span class="tag">亲子友好</span>
+            <span class="tag">观景优先</span>
+          </div>
+        </div>
+
+        <button class="cta-btn" style="margin-top: 6px;"
+                onclick="alert('这里可以调用后端路径规划服务（PostGIS + 路网数据）。')">
+          生成行程示例
+        </button>
+
+        <ul class="small-list">
+          <li>· 未来可对接：地铁 API + 道路网络，生成真实路线。</li>
+          <li>· 可加入：安全预警（防火期 / 汛期）提示。</li>
+        </ul>
+      </section>
+
+      <!-- 社区 -->
+      <section class="tab-page" id="tab-community">
+        <div class="section-title">社区 · 户外笔记</div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          支持用户分享南京户外体验、路线实测和装备心得
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">快速发布一条示例笔记</div>
+          <textarea class="input-control textarea-control"
+                    placeholder="例如：今天从苜蓿园上紫金山，路况不错，注意带登山杖……"></textarea>
+        </div>
+
+        <button class="cta-btn" onclick="alert('这里可以将内容保存到数据库 app.ugc_posts。')">
+          发布（示例）
+        </button>
+
+        <article class="card" style="margin-top: 8px;">
+          <div class="card-header">
+            <div class="card-title">@小宁 · 紫金山红叶实测</div>
+            <div class="card-tag">徒步 · 图文</div>
+          </div>
+          <p style="font-size: 12px; color: #d1d5db; margin-top: 4px;">
+            从苜蓿园站出来，步行 15 分钟到登山口，全程约 3 小时，红叶很漂亮，
+            建议穿防滑鞋，带一件薄外套……
+          </p>
+          <div class="card-footer">
+            <span>👍 23 · 💬 5 · ⭐ 12</span>
+            <span style="font-size: 11px; color: #9ca3af;">玄武区 · 昨天</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 我的 -->
+      <section class="tab-page" id="tab-profile">
+        <div class="section-title">个人中心</div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          这里展示用户基本信息、偏好设置和历史足迹
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">小宁 · Nanjing</div>
+            <div class="card-tag">Lv.3 户外探索者</div>
+          </div>
+          <ul class="small-list">
+            <li>· 偏好：亲子 / 轻徒步 / 湖景野餐</li>
+            <li>· 最近 30 天：3 次出行 · 总里程 ≈ 21 km</li>
+            <li>· 收藏：玄武湖、紫金山环线、老山国家森林公园</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">系统信息 · Demo</div>
+          </div>
+          <ul class="small-list">
+            <li>· 当前版本：v1.0.0 演示版（本地静态页面）</li>
+            <li>· 后续可接：PostgreSQL + PostGIS + Flask API</li>
+            <li>· 支持平台：Windows 桌面（Electron 打包 .exe）</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+      <div class="nav-item active" data-tab="home">
+        <span class="icon">🏠</span>
+        <span>首页</span>
+      </div>
+      <div class="nav-item" data-tab="route">
+        <span class="icon">🧭</span>
+        <span>行程</span>
+      </div>
+      <div class="nav-item" data-tab="community">
+        <span class="icon">🌿</span>
+        <span>社区</span>
+      </div>
+      <div class="nav-item" data-tab="profile">
+        <span class="icon">👤</span>
+        <span>我的</span>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<script>
+  // 简单的 Tab 切换逻辑
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = {
+    home: document.getElementById('tab-home'),
+    route: document.getElementById('tab-route'),
+    community: document.getElementById('tab-community'),
+    profile: document.getElementById('tab-profile')
+  };
+
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const tab = item.getAttribute('data-tab');
+
+      navItems.forEach(n => n.classList.remove('active'));
+      item.classList.add('active');
+
+      Object.keys(pages).forEach(key => {
+        pages[key].classList.toggle('active', key === tab);
+      });
+    });
+  });
+</script>
+</body>
+</html>
